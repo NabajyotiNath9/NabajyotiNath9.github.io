@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabajyoti Nath — Data &amp; BI Engineer</title>
+<meta name="description" content="Nabajyoti Nath — Data & BI Engineer. Pipelines on Azure Databricks and Microsoft Fabric, AI-ready data models, Power BI, SQL and Excel automation. 6+ years, 5x Microsoft certified, work featured by Gartner.">
+<meta property="og:title" content="Nabajyoti Nath — Data & BI Engineer">
+<meta property="og:description" content="Raw data in. Decisions out. Pipelines, AI-ready models and reports, engineered to be fast and trusted.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, assured, premium consultancy — editorial serif, generous air, nothing shouts.
+   IDEA: a private-practice brochure for data: forest-green hero alive with drifting data particles, cream "paper" pages below.
+   PICTURE: full-bleed particle field (canvas) behind a large serif headline; later a live pipeline with real code.
+   COLOUR and TYPE: forest #1f3a22, pale lime-cream ink #eaf3d8, paper #f1ece6, ink #1c211b; Newsreader light headings + Inter body.
+   LAYOUT: hero → proof strip → three pillars → approach statement → pipeline (green) → industries → case studies with filters → recognition (green) → expertise tabs → process → about → contact (green). */
+:root{color-scheme:light;
+--paper:#f1ece6;--paper2:#e9e3dc;--ink:#18291a;--mute:#555b53;--line:#d8d0c6;--card:#f6f2ed;
+--green:#234a26;--green2:#18291a;--sage:#737871;--cream:#eaf5d9;--creammute:#c9d6bd;--gline:rgba(234,245,217,.22);
+--accent:#234a26;--serif:"Newsreader",Georgia,"Times New Roman",serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(46px,7vw,96px);font-weight:300;line-height:1.02}
+h2{font-size:clamp(34px,4.6vw,58px);font-weight:300}
+h3{font-size:clamp(23px,2vw,27px)}
+p{margin:0 0 12px;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,8vw,128px) max(5vw,18px)}
+.g{background:var(--green);color:var(--cream);--line:var(--gline);--mute:var(--creammute);--ink:var(--cream);--card:rgba(234,245,217,.05);--accent:var(--cream)}
+.label{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:6px;border:1px solid currentColor;background:transparent;color:var(--accent);font:500 13.5px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--accent);color:var(--paper)}
+.g .btn:hover{color:var(--green)}
+.btn.fill{background:var(--cream);color:var(--green);border-color:var(--cream)}
+.btn.solid{background:var(--green);color:var(--cream);border-color:var(--green)}
+.btn.solid:hover{background:var(--green2);color:var(--cream)}
+.btn.fill:hover{background:#fff}
+.link{display:inline-block;font:500 13.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:10px 4px;border-bottom:2px solid currentColor;color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.g :focus-visible{outline-color:var(--cream)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;padding:0 max(5vw,18px);color:var(--cream);transition:background .35s,box-shadow .35s}
+nav.solid{background:rgba(24,41,26,.97);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--gline)}
+nav .wrap{display:flex;align-items:center;gap:8px 26px;min-height:76px;flex-wrap:wrap}
+.mark{font-family:var(--serif);font-size:25px;text-decoration:none;margin-right:12px;letter-spacing:-.01em}
+nav .links{display:flex;gap:4px 24px;flex-wrap:wrap;margin-right:auto}
+nav .links a{text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 0;opacity:.9}
+nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+nav .btn{min-height:44px;padding:0 18px;color:var(--cream);border-color:rgba(234,243,216,.55)}
+nav .btn:hover{background:var(--cream);color:var(--green)}
+/* hero */
+.hero{position:relative;min-height:min(100svh,920px);background:radial-gradient(70% 90% at 62% 0%,#2f5d33 0%,var(--green) 48%,#1d3b20 100%);color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:120px 0 0}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+.beam{position:absolute;top:-20%;left:52%;width:34%;height:120%;background:linear-gradient(180deg,rgba(234,243,216,.10),transparent 70%);transform:skewX(-14deg);filter:blur(30px);pointer-events:none}
+.hero .in1{position:relative;padding:0 max(5vw,18px)}
+.hero .in1,.hero .low{max-width:calc(1240px + 2*max(5vw,18px));margin-inline:auto}
+.hero .label{color:var(--creammute)}
+.hero h1{max-width:13ch}
+.hero .rule{position:relative;border-top:1px solid var(--gline);margin-top:clamp(36px,5vw,64px)}
+.hero .low{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:start;padding:26px max(5vw,18px) clamp(40px,5vw,64px)}
+.hero .low p{font-size:17px;color:#dfe9d2;max-width:52ch;margin:0}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .acts .btn:not(.fill){color:var(--cream)}
+.hero .acts .btn:not(.fill):hover{background:var(--cream);color:var(--green)}
+.avail{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--creammute);margin-top:14px}
+.avail i{width:7px;height:7px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 4px rgba(234,245,217,.2)}
+#pause{position:absolute;right:max(2vw,14px);bottom:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--gline);background:rgba(234,245,217,.12);color:var(--cream);display:grid;place-items:center;cursor:pointer;z-index:2}
+#pause svg{width:14px;height:14px;fill:currentColor}
+/* proof strip */
+.proof{background:var(--paper);border-bottom:1px solid var(--line)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:clamp(28px,4vw,48px) 18px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.6vw,64px);line-height:1;color:var(--accent);white-space:nowrap}
+.stat span{display:block;margin-top:10px;font-size:14.5px;color:var(--mute);max-width:22ch}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pillar{border:1px solid var(--line);border-radius:4px;background:var(--card);padding:clamp(28px,3vw,44px);display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.pillar:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(31,58,34,.45)}
+.pillar svg.ico{width:58px;height:58px;stroke:var(--ink);fill:none;stroke-width:1;margin-bottom:clamp(48px,6vw,96px);transition:transform .6s}
+.pillar:hover svg.ico{transform:rotate(-8deg) scale(1.06)}
+.pillar h3{margin-bottom:22px}
+.pillar p{color:var(--mute);font-size:15.5px}
+.pillar .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.pillar .more>div{overflow:hidden}
+.pillar.open .more{grid-template-rows:1fr}
+.pillar ul{list-style:none;margin:6px 0 18px;padding:0}
+.pillar li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.pillar .btn{align-self:flex-start;margin-top:auto}
+.pillar .end{border-top:1px solid var(--line);margin-top:28px}
+/* statement */
+.state{text-align:center}
+.state h2{max-width:20ch;margin:0 auto 28px}
+.state p{margin:0 auto 26px;color:var(--mute);font-size:17px}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start}
+.pipe .tabs{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:28px}
+.tab{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--mute);padding:18px 0;cursor:pointer;font:inherit}
+.tab b{font-family:var(--serif);font-weight:300;font-size:28px;line-height:1;grid-row:span 2}
+.tab strong{font-family:var(--serif);font-weight:400;font-size:23px;color:var(--cream)}
+.tab span{font-size:14px}
+.tab[aria-selected=true]{color:var(--cream)}
+.tab[aria-selected=true] b{color:var(--cream)}
+.tab .bar{grid-column:2;height:2px;background:var(--gline);overflow:hidden;margin-top:8px}
+.tab .bar i{display:block;height:100%;width:0;background:var(--cream)}
+.tab[aria-selected=true] .bar i{animation:fill 6s linear forwards}
+.paused .tab[aria-selected=true] .bar i{animation:none;width:100%}
+@keyframes fill{to{width:100%}}
+.ed{background:#1d3b20;border:1px solid var(--gline);border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(24,41,26,.7)}
+.ed .top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--gline);font:13px var(--mono);color:var(--creammute)}
+.ed .top i{width:10px;height:10px;border-radius:50%;background:rgba(234,243,216,.2);flex:none}
+.ed .top span{margin-left:8px}
+.ed pre{margin:0;padding:22px;min-height:230px;font:14px/1.75 var(--mono);color:#e3ecd6;overflow-x:auto}
+.k{color:#f3d9a4}.s{color:#cde8ad}.c{color:#93a58c}.f{color:#eaf5d9;font-weight:500}
+.ed .desc{padding:0 22px 22px;margin:0;color:var(--creammute);font-size:15px}
+.cursor{display:inline-block;width:8px;height:16px;background:var(--cream);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* SQL & Excel */
+.se{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.se .box{border:1px solid var(--line);border-radius:4px;background:var(--card);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column}
+.se .box svg.ico{width:50px;height:50px;stroke:var(--ink);fill:none;stroke-width:1;margin-bottom:28px}
+.se h3{font-size:clamp(26px,2.6vw,34px);font-weight:300;margin-bottom:14px}
+.se .box>p{color:var(--mute);font-size:15.5px}
+.caps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px}
+.caps span{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--paper)}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.mini button{min-height:38px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
+.mini button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--cream)}
+.snip{background:var(--cream);border:1px solid #d6e6c0;border-radius:4px;margin:0;padding:18px 20px;font:13.5px/1.7 var(--mono);color:var(--green2);overflow-x:auto;min-height:210px;margin-top:auto}
+.snip .k{color:var(--green);font-weight:600}.snip .s{color:#6b5a2e}.snip .c{color:var(--sage);font-style:italic}.snip .f{color:#2f5d33;font-weight:600}
+/* statistics */
+.stats{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--paper2)}
+.stats .l{background:var(--sage);color:#fff;padding:clamp(56px,7vw,110px) max(5vw,18px) clamp(56px,7vw,110px) max(5vw,18px)}
+.stats .l .label{color:var(--cream)}
+.stats .l h2{color:var(--cream);max-width:13ch;margin-bottom:22px}
+.stats .l p{color:#f7f9f2;font-size:17px}
+.meth{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.28)}
+.meth li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.28);font-size:15.5px;color:#fff;display:flex;justify-content:space-between;gap:12px}
+.meth li span{color:var(--cream);font-size:14px;text-align:right}
+.stats .r{padding:clamp(40px,5vw,80px) max(5vw,18px);display:flex;flex-direction:column;justify-content:center}
+.lab{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:clamp(18px,2.4vw,30px)}
+.lab .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.lab .hd h3{font-size:24px}
+.fig{position:relative;height:320px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.read div b{display:block;font-family:var(--serif);font-size:26px;font-weight:400;color:var(--green)}
+.read div span{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.tip{position:absolute;pointer-events:none;background:var(--green2);color:var(--cream);font-size:12.5px;padding:5px 9px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .15s}
+/* industries */
+.split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(28px,4vw,64px);align-items:start}
+.split>div:first-child h2{font-size:clamp(30px,3.4vw,44px)}
+.split>div:first-child p{color:var(--mute);margin-top:16px}
+.inds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.indc{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
+.indc:nth-child(odd){border-right:1px solid var(--line)}
+.indc:nth-child(even){padding-left:28px}
+.indc svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.1;margin-bottom:16px}
+.indc h3{font-size:24px;margin-bottom:10px}
+.indc p{color:var(--mute);font-size:15px;margin:0}
+/* cases */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.case{display:flex;flex-direction:column}
+.case[hidden]{display:none}
+.cover{aspect-ratio:3/2;background:var(--green);border-radius:3px;overflow:hidden;position:relative}
+.cover svg{width:100%;height:100%;display:block;transition:transform .8s ease}
+.case:hover .cover svg{transform:scale(1.05)}
+.cover .tag{position:absolute;left:14px;top:14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--green2);background:var(--cream);padding:5px 10px;border-radius:999px}
+.case h3{margin:18px 0 6px}
+.case .who{font-size:14.5px;color:var(--mute);margin-bottom:10px}
+.case details{border-top:1px solid var(--line);margin-top:auto}
+.case summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font:500 13.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);min-height:44px}
+.case summary::-webkit-details-marker{display:none}
+.case summary::after{content:"+";font-size:22px;font-weight:300;transition:transform .3s}
+.case details[open] summary::after{transform:rotate(45deg)}
+.case dl{margin:0 0 18px;display:grid;gap:12px}
+.case dt{font-family:var(--serif);font-size:19px}
+.case dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.case dd.res{color:var(--ink);font-weight:500}
+/* recognition */
+.rec{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:center}
+.feat{border:1px solid var(--gline);border-radius:4px;padding:clamp(28px,4vw,48px);position:relative;overflow:hidden}
+.feat::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid var(--gline);box-shadow:0 0 0 30px rgba(234,243,216,.03),0 0 0 60px rgba(234,243,216,.02)}
+.feat .k2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);margin-bottom:16px}
+.feat h3{font-size:clamp(30px,3.4vw,46px);font-weight:300;margin-bottom:18px;max-width:16ch}
+.feat p{color:var(--creammute);font-size:16.5px}
+.awards{list-style:none;margin:0;padding:0;border-top:1px solid var(--gline)}
+.awards li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;padding:20px 0;border-bottom:1px solid var(--gline)}
+.awards b{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1;color:var(--cream);grid-row:span 2}
+.awards strong{font-family:var(--serif);font-weight:400;font-size:21px}
+.awards span{color:var(--creammute);font-size:14.5px}
+/* expertise */
+.certs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:34px 0 56px}
+.cert{padding:24px 18px;border-left:1px solid var(--line);transition:background .3s}
+.cert:first-child{border-left:0}
+.cert:hover{background:var(--card)}
+.cert b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;color:var(--accent)}
+.cert span{font-size:14px;color:var(--mute);line-height:1.4;display:block;margin-top:6px}
+.ttabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tpanel{display:flex;flex-wrap:wrap;gap:10px;min-height:56px}
+.tool{border:1px solid var(--line);border-radius:4px;padding:10px 16px;font-size:15px;background:var(--card);animation:pop .4s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.tool{animation:none}}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.step{padding:28px 22px 8px 0}
+.step+.step{padding-left:22px;border-left:1px solid var(--line)}
+.step b{font-family:var(--serif);font-weight:300;font-size:44px;line-height:1;color:var(--accent)}
+.step h3{font-size:23px;margin:16px 0 8px}
+.step p{color:var(--mute);font-size:15px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px)}
+.about p{color:var(--mute);font-size:17px}
+.facts{border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts span{color:var(--mute)}.facts b{font-weight:500;text-align:right}
+/* contact */
+.contact{text-align:center}
+.contact h2{max-width:18ch;margin:0 auto 20px}
+.contact p{margin:0 auto 30px;color:var(--creammute);font-size:17px}
+.contact .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.contact .btn:not(.fill){color:var(--cream)}
+.contact .btn:not(.fill):hover{background:var(--cream);color:var(--green)}
+.contact .btn[hidden]{display:none}
+.mail{margin-top:26px;font-family:var(--serif);font-size:clamp(22px,2.6vw,32px)}
+.mail a{text-decoration:none;border-bottom:1px solid var(--gline)}
+#copied{display:block;font:14px Inter,sans-serif;color:var(--cream);min-height:22px;margin-top:6px}
+footer{background:var(--green2);color:var(--creammute);font-size:13.5px;padding:22px max(5vw,18px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--cream)}
+@media(max-width:980px){.pillars,.cases,.se,.stats{grid-template-columns:minmax(0,1fr)}.pipe,.split,.rec,.about{grid-template-columns:minmax(0,1fr)}.certs{grid-template-columns:repeat(2,minmax(0,1fr))}.cert:nth-child(odd){border-left:0}.cert{border-bottom:1px solid var(--line)}.proof .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0}.stat{border-bottom:1px solid var(--line)}}
+@media(max-width:760px){nav .links{display:none}.hero .low{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.step+.step{padding-left:0;border-left:0;border-top:1px solid var(--line)}.inds{grid-template-columns:minmax(0,1fr)}.indc:nth-child(odd){border-right:0}.indc:nth-child(even){padding-left:0}}
+@media(max-width:520px){.fig{height:260px}.read{grid-template-columns:minmax(0,1fr)}.snip{font-size:12px}.proof .wrap{grid-template-columns:minmax(0,1fr)}.stat{border-left:0}.certs{grid-template-columns:minmax(0,1fr)}.cert{border-left:0}.ed pre{font-size:12.5px;padding:16px}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+
+<nav id="nav" aria-label="Main"><div class="wrap">
+  <a class="mark" href="#top">Nabajyoti Nath</a>
+  <div class="links">
+    <a href="#services">Services</a><a href="#sql-excel">SQL &amp; Excel</a><a href="#statistics">Statistics</a><a href="#work">Case Studies</a><a href="#recognition">Recognition</a>
+  </div>
+  <a class="btn" href="#contact">Contact me</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="in1 wrap" style="width:100%">
+    <div class="label">Data &amp; BI Engineer · SQL · Excel · Power BI · Microsoft Fabric · Azure Databricks</div>
+    <h1>Raw data in. Decisions out.</h1>
+  </div>
+  <div class="rule"></div>
+  <div class="low wrap" style="width:100%">
+    <div>
+      <p>I help businesses replace slow reports and manual spreadsheets with data their teams trust and dashboards that load in seconds, built on AI-ready foundations that scale as you grow.</p>
+      <div class="avail"><i></i>Available for new projects · Remote, worldwide</div>
+    </div>
+    <div class="acts"><a class="btn fill" href="#contact">Start a project</a><a class="btn" href="#work">View case studies</a></div>
+  </div>
+  <button id="pause" type="button" aria-label="Pause background animation"><svg viewBox="0 0 14 14" id="pico"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg></button>
+</header>
+
+<section class="proof" aria-label="At a glance"><div class="wrap">
+  <div class="stat rv"><b data-count="6" data-suffix="+">6+</b><span>Years in data &amp; analytics</span></div>
+  <div class="stat rv"><b data-count="5" data-suffix="×">5×</b><span>Microsoft certified, PL-300 to DP-800</span></div>
+  <div class="stat rv"><b data-count="4" data-suffix="×">4×</b><span>Awarded for reporting and automation</span></div>
+  <div class="stat rv"><b>Gartner</b><span>Audit automation work featured by Gartner</span></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="label rv">What I do</div>
+  <h2 class="rv" style="max-width:18ch;margin-bottom:clamp(36px,5vw,64px)">Three ways I make your data work harder.</h2>
+  <div class="pillars" id="pillars"></div>
+</div></section>
+
+<section class="band" id="approach" style="padding-top:0"><div class="wrap state rv">
+  <div class="label">Approach</div>
+  <h2>Engineered pipelines, governed models, decision-ready reporting.</h2>
+  <p>Beyond building dashboards, I fix the foundation under them. By combining data engineering with careful modelling, I replace reporting stress with a clear, measurable system your team can run, extend and hand to AI tools with confidence.</p>
+  <a class="link" href="#pipeline">See the pipeline</a>
+</div></section>
+
+<section class="band g" id="pipeline"><div class="wrap pipe">
+  <div class="rv">
+    <div class="label">The pipeline</div>
+    <h2 style="font-size:clamp(32px,3.8vw,50px)">From source system to boardroom, in four steps.</h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+  <div class="ed rv" aria-live="polite">
+    <div class="top"><i></i><i></i><i></i><span id="fname"></span></div>
+    <pre id="code"></pre>
+    <p class="desc" id="sdesc"></p>
+  </div>
+</div></section>
+
+<section class="band" id="sql-excel"><div class="wrap">
+  <div class="label rv">SQL &amp; Excel</div>
+  <h2 class="rv" style="max-width:20ch;margin-bottom:clamp(32px,4vw,56px)">The everyday tools, done properly.</h2>
+  <div class="se">
+    <article class="box rv">
+      <svg class="ico" viewBox="0 0 50 50"><ellipse cx="25" cy="10" rx="18" ry="6"/><path d="M7 10v30c0 3.3 8 6 18 6s18-2.7 18-6V10"/><path d="M7 20c0 3.3 8 6 18 6s18-2.7 18-6M7 30c0 3.3 8 6 18 6s18-2.7 18-6"/></svg>
+      <h3>SQL development &amp; tuning</h3>
+      <p>Production T-SQL and Spark SQL: the queries, views, procedures and triggers that every report depends on, written to be correct first and fast second, then measured with execution plans.</p>
+      <div class="caps"><span>Window functions</span><span>CTEs</span><span>Stored procedures</span><span>Views &amp; triggers</span><span>Indexing</span><span>Execution plans</span><span>MERGE / upserts</span><span>Data validation</span></div>
+      <div class="mini" id="sqlTabs" role="group" aria-label="SQL examples"></div>
+      <pre class="snip" id="sqlCode"></pre>
+    </article>
+    <article class="box rv">
+      <svg class="ico" viewBox="0 0 50 50"><rect x="5" y="5" width="40" height="40"/><path d="M5 17h40M5 29h40M18 5v40M31 5v40"/></svg>
+      <h3>Excel automation &amp; modelling</h3>
+      <p>Spreadsheets that rebuild themselves: Power Query to combine and clean files, modern formulas instead of fragile lookups, and VBA or Office Scripts for the steps people still do by hand.</p>
+      <div class="caps"><span>Power Query</span><span>Dynamic arrays</span><span>LET / LAMBDA</span><span>XLOOKUP</span><span>Power Pivot</span><span>VBA macros</span><span>Office Scripts</span><span>Dashboards</span></div>
+      <div class="mini" id="xlTabs" role="group" aria-label="Excel examples"></div>
+      <pre class="snip" id="xlCode"></pre>
+    </article>
+  </div>
+</div></section>
+
+<section class="stats" id="statistics">
+  <div class="l rv">
+    <div class="label">Statistical analysis</div>
+    <h2>Numbers that stand up to scrutiny.</h2>
+    <p>An M.Sc. in Mathematics sits behind every model. I check whether a change is real before anyone acts on it, put honest ranges around forecasts, and explain the result in plain language.</p>
+    <ul class="meth">
+      <li>Descriptive statistics &amp; distributions<span>Excel · SQL · Python</span></li>
+      <li>Hypothesis testing<span>t-test · chi-square · ANOVA</span></li>
+      <li>Correlation &amp; regression<span>OLS · multiple regression</span></li>
+      <li>Time-series forecasting<span>trend · seasonality · intervals</span></li>
+      <li>A/B and significance testing<span>p-values · effect size</span></li>
+      <li>Variance &amp; cohort analysis<span>DAX · SQL · pandas</span></li>
+    </ul>
+  </div>
+  <div class="r rv">
+    <div class="lab">
+      <div class="hd"><h3 id="labTitle">Regression</h3><div class="mini" id="labTabs" role="group" aria-label="Statistical views" style="margin:0"></div></div>
+      <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Statistical chart"></svg><div class="tip" id="tip"></div></div>
+      <div class="read" id="readout"></div>
+      <p class="note">Illustrative sample data. Every figure above is calculated live in your browser.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="industries"><div class="wrap split">
+  <div class="rv">
+    <div class="label">Industries</div>
+    <h2>Domain experience, not just tools.</h2>
+    <p>Six years inside four very different businesses, so I learn your numbers fast.</p>
+  </div>
+  <div class="inds" id="inds"></div>
+</div></section>
+
+<section class="band" id="work" style="padding-top:0"><div class="wrap">
+  <div class="split" style="margin-bottom:40px">
+    <div class="rv">
+      <div class="label">Case studies</div>
+      <h2>Selected work</h2>
+      <p>Client names withheld under confidentiality. Happy to walk through any of these on a call.</p>
+    </div>
+    <div class="rv" style="align-self:end"><div class="filters" id="filters" role="group" aria-label="Filter case studies"></div></div>
+  </div>
+  <div class="cases" id="cases"></div>
+</div></section>
+
+<section class="band g" id="recognition"><div class="wrap rec">
+  <div class="feat rv">
+    <div class="k2">Featured by Gartner</div>
+    <h3>An audit automation that became an industry example.</h3>
+    <p>For a global consumer-health company's audit function, I helped build an end-to-end automation: raw data organised through apps, governed in a Lakehouse and delivered in Power BI. It changed how the audit team worked, earned an internal award and was published by Gartner.</p>
+  </div>
+  <div class="rv">
+    <div class="label">Recognition</div>
+    <ul class="awards" id="awards"></ul>
+  </div>
+</div></section>
+
+<section class="band" id="expertise"><div class="wrap">
+  <div class="label rv">Technical expertise</div>
+  <h2 class="rv" style="max-width:20ch">Five Microsoft certifications, one connected stack.</h2>
+  <div class="certs rv" id="certs"></div>
+  <div class="ttabs rv" id="ttabs" role="tablist" aria-label="Toolkit"></div>
+  <div class="tpanel" id="tpanel" role="tabpanel"></div>
+</div></section>
+
+<section class="band" id="process" style="padding-top:0"><div class="wrap">
+  <div class="label rv">How we work</div>
+  <h2 class="rv" style="max-width:18ch;margin-bottom:40px">A simple, written-down process.</h2>
+  <div class="steps rv" id="steps"></div>
+</div></section>
+
+<section class="band" id="about" style="padding-top:0"><div class="wrap about">
+  <div class="rv">
+    <div class="label">About</div>
+    <h2 style="margin-bottom:24px">Engineer first, analyst by instinct.</h2>
+    <p>With six years in data, I'm a Senior Data Analyst and BI engineer at a Microsoft-focused analytics consultancy, delivering Lakehouse and reporting work for global enterprise clients on Microsoft Fabric, Azure Databricks and Azure Analysis Services.</p>
+    <p>My work sits in the layer that decides whether people and AI tools can trust the data: Medallion pipelines, normalised core tables feeding star-schema models, DAX the engine can optimise, row-level security that survives testing, and controlled deployments through Azure DevOps.</p>
+    <p>An M.Sc. in Mathematics shapes how I debug: measure first, change one thing, measure again.</p>
+  </div>
+  <div class="facts rv">
+    <div><span>Experience</span><b>6+ years</b></div>
+    <div><span>Education</span><b>M.Sc. Mathematics</b></div>
+    <div><span>Based in</span><b>Kolkata, India</b></div>
+    <div><span>Works with</span><b>UK, EU, US, India</b></div>
+    <div><span>Engagements</span><b>Fixed price or hourly</b></div>
+    <div><span>Response time</span><b>Within one working day</b></div>
+  </div>
+</div></section>
+
+<section class="band g contact" id="contact"><div class="wrap rv">
+  <div class="label">Contact</div>
+  <h2>Tell me what's slow, broken or still manual.</h2>
+  <p>Send a short note with your stack and the problem. I'll reply with how I'd approach it, and a fixed quote where the scope is clear.</p>
+  <div class="acts">
+    <a class="btn fill" id="mail" href="#">Email me</a>
+    <a class="btn" id="li" href="#">LinkedIn</a>
+    <a class="btn" id="gh" href="#">GitHub</a>
+    <a class="btn" id="up" href="#" hidden>Upwork</a>
+    <button class="btn" type="button" id="copy">Copy email</button>
+  </div>
+  <div class="mail"><a id="addr" href="#"></a><span id="copied" aria-live="polite"></span></div>
+</div></section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Nabajyoti Nath · Data &amp; BI Engineer · Kolkata, India</span><span><a href="https://www.linkedin.com/in/nabajyoti-nath-p">LinkedIn</a> · <a href="https://github.com/NabajyotiNath9">GitHub</a></span></div></footer>
+
+<script>
+{
+/* ===== YOUR LINKS ===== */
+const EMAIL = "nobojyotinath70@gmail.com";
+const LINKEDIN = "https://www.linkedin.com/in/nabajyoti-nath-p";
+const GITHUB = "https://github.com/NabajyotiNath9";
+const UPWORK = "";   /* paste your Upwork profile link here once it is live; the button appears automatically */
+/* ====================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- particle field ---------- */
+const cv = $("fx"), cx = cv.getContext("2d");
+let W = 0, H = 0, dpr = 1, parts = [], running = !reduce, mx = 0, my = 0, tx = 0, ty = 0, raf = null;
+function seed(){
+  const n = Math.round(Math.min(140, W*H/9000));
+  parts = Array.from({length:n}, () => {
+    const z = Math.random();
+    return {x:Math.random()*W, y:Math.random()*H, z, r: z<.12 ? 6+Math.random()*12 : .8+Math.random()*2.6,
+            a: z<.12 ? .05+Math.random()*.07 : .12+Math.random()*.35, vy: -(.06+z*.28), vx:(Math.random()-.5)*.12, ph:Math.random()*6.28};
+  });
+}
+function size(){
+  const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio||1);
+  W = r.width; H = r.height; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); seed(); draw(0);
+}
+function draw(t){
+  cx.clearRect(0,0,W,H);
+  tx += (mx-tx)*.04; ty += (my-ty)*.04;
+  for(const p of parts){
+    if(running){ p.y += p.vy; p.x += p.vx + Math.sin(t/2400+p.ph)*.08; if(p.y < -20){p.y = H+20; p.x = Math.random()*W;} }
+    const ox = p.x + tx*(p.z*26), oy = p.y + ty*(p.z*18);
+    const g = cx.createRadialGradient(ox,oy,0,ox,oy,p.r);
+    g.addColorStop(0,`rgba(225,240,205,${p.a})`); g.addColorStop(.6,`rgba(225,240,205,${p.a*.55})`); g.addColorStop(1,"rgba(225,240,205,0)");
+    cx.fillStyle = g; cx.beginPath(); cx.arc(ox,oy,p.r,0,6.283); cx.fill();
+  }
+}
+function loop(t){ draw(t); raf = running ? requestAnimationFrame(loop) : null; }
+const ro = new ResizeObserver(size); ro.observe(cv);
+addEventListener("pointermove", e => { mx = (e.clientX/innerWidth-.5)*2; my = (e.clientY/innerHeight-.5)*2; if(!running) draw(performance.now()); }, {passive:true});
+const pico = $("pico");
+function setRun(v){
+  running = v; document.body.classList.toggle("paused", !v);
+  $("pause").setAttribute("aria-label", v ? "Pause background animation" : "Play background animation");
+  pico.innerHTML = v ? '<rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/>' : '<path d="M3 1l10 6-10 6z"/>';
+  if(v && !raf) raf = requestAnimationFrame(loop);
+}
+$("pause").addEventListener("click", () => { setRun(!running); if(running===false) stopTabs(); });
+setRun(running);
+
+/* nav background on scroll */
+const nav = $("nav");
+const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* ---------- pillars ---------- */
+const icons = [
+  '<svg class="ico" viewBox="0 0 58 58"><path d="M29 6 52 18 29 30 6 18Z"/><path d="M6 28l23 12 23-12"/><path d="M6 38l23 12 23-12"/></svg>',
+  '<svg class="ico" viewBox="0 0 58 58"><circle cx="29" cy="29" r="23"/><circle cx="29" cy="29" r="15"/><circle cx="29" cy="29" r="7"/><path d="M23 35 35 23"/></svg>',
+  '<svg class="ico" viewBox="0 0 58 58"><rect x="5" y="5" width="48" height="48"/><rect x="17" y="17" width="24" height="24"/><path d="M5 53 53 5"/></svg>'
+];
+const pillars = [
+  ["Data Engineering &amp; Lakehouse","Pipelines on Azure Databricks and Microsoft Fabric that land every source, from SQL Server and ERP to APIs and Excel drops, into a governed Medallion Lakehouse, monitored so a failed load is caught before anyone opens a report.",
+   ["Databricks and Fabric pipelines, notebooks, Dataflows Gen2","Medallion architecture on Delta Lake","Job monitoring and alerting","SQL Server queries, views and triggers tuned"],"Explore engineering"],
+  ["Models, Performance &amp; AI-Ready Data","Normalised core tables feeding star-schema semantic models in Fabric, Power BI and Azure Analysis Services. A central model split into focused reporting layers, with every visual tuned toward a 1 to 1.5 second load.",
+   ["Normalisation (1NF to BCNF) and star schemas","Central semantic model, split into reporting layers","DAX Studio, Tabular Editor and VertiPaq tuning","Calculation groups and tested row-level security","Metadata and descriptions ready for Copilot and AI"],"Explore modelling"],
+  ["Reporting &amp; Excel Automation","Power BI dashboards people open every morning, and Excel automation that turns a two-hour monthly routine into one click, or moves the spreadsheet that runs your business onto a model that refreshes itself.",
+   ["Executive and operational Power BI dashboards","Power Query, VBA and Office Scripts automation","Power Automate scheduling and email delivery","Excel to Power BI migration, checked side by side"],"Explore reporting"]
+];
+$("pillars").innerHTML = pillars.map((p,i)=>`<article class="pillar rv">${icons[i]}<h3>${p[0]}</h3><p>${esc(p[1])}</p>
+  <div class="more" id="more${i}"><div><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+  <button class="btn" type="button" aria-expanded="false" aria-controls="more${i}" data-label="${esc(p[3])}">${esc(p[3])}</button><div class="end"></div></article>`).join("");
+$("pillars").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const card = b.closest(".pillar"), open = !card.classList.contains("open");
+  card.classList.toggle("open", open); b.setAttribute("aria-expanded", open); b.textContent = open ? "Show less" : b.dataset.label;
+});
+
+/* ---------- pipeline ---------- */
+const stages = [
+  {name:"Ingest",sub:"Databricks · Fabric",file:"01_ingest_orders.py",
+   code:`<span class="c"># Land source data in bronze, untouched</span>
+df = (spark.read.<span class="f">format</span>(<span class="s">"jdbc"</span>)
+        .<span class="f">option</span>(<span class="s">"url"</span>, jdbc_url)
+        .<span class="f">option</span>(<span class="s">"dbtable"</span>, <span class="s">"sales.orders"</span>)
+        .<span class="f">load</span>())
+
+df.write.<span class="f">mode</span>(<span class="s">"append"</span>).<span class="f">saveAsTable</span>(<span class="s">"bronze.orders"</span>)`,
+   desc:"Every source lands in Delta tables, with monitoring so failures surface before users see stale data."},
+  {name:"Transform",sub:"Delta · Spark SQL",file:"02_silver_orders.sql",
+   code:`<span class="c">-- Clean, de-duplicate and upsert into silver</span>
+<span class="k">MERGE INTO</span> silver.orders <span class="k">AS</span> t
+<span class="k">USING</span> bronze_orders_latest <span class="k">AS</span> s
+  <span class="k">ON</span> t.order_id = s.order_id
+<span class="k">WHEN MATCHED THEN UPDATE SET</span> *
+<span class="k">WHEN NOT MATCHED THEN INSERT</span> *;`,
+   desc:"Business rules live in one tested layer, not copied into twenty reports."},
+  {name:"Model",sub:"DAX · Tabular Editor",file:"Sales YoY %.dax",
+   code:`<span class="f">Sales YoY %</span> =
+<span class="k">VAR</span> Cur  = [Total Sales]
+<span class="k">VAR</span> Prev =
+    <span class="f">CALCULATE</span> ( [Total Sales], <span class="f">SAMEPERIODLASTYEAR</span> ( 'Date'[Date] ) )
+<span class="k">RETURN</span>
+    <span class="f">DIVIDE</span> ( Cur - Prev, Prev )`,
+   desc:"Normalised core tables feed star-schema models that stay fast, secure and AI-ready."},
+  {name:"Deliver",sub:"Power BI · Excel",file:"RefreshAndExport.bas",
+   code:`<span class="k">Sub</span> <span class="f">RefreshAndExport</span>()
+    ThisWorkbook.<span class="f">RefreshAll</span>
+    Application.<span class="f">CalculateUntilAsyncQueriesDone</span>
+    Sheets(<span class="s">"Report"</span>).<span class="f">ExportAsFixedFormat</span> xlTypePDF, _
+        ThisWorkbook.Path &amp; <span class="s">"\\Sales_Report.pdf"</span>
+<span class="k">End Sub</span>`,
+   desc:"Dashboards that load in seconds, and Excel routines reduced to one click."}
+];
+const tabs = $("tabs");
+tabs.innerHTML = stages.map((s,i)=>`<button class="tab" role="tab" id="tb${i}" aria-selected="${i===0}" data-i="${i}"><b>0${i+1}</b><strong>${s.name}</strong><span>${s.sub}</span><span class="bar"><i></i></span></button>`).join("");
+let cur = 0, ttimer = null, typing = null;
+function typeCode(html){
+  const pre = $("code"); clearInterval(typing);
+  if(reduce){ pre.innerHTML = html; return; }
+  /* reveal line by line, keeping the highlight markup intact */
+  const lines = html.split("\n"); let n = 0;
+  pre.innerHTML = '<span class="cursor"></span>';
+  typing = setInterval(() => {
+    n++; pre.innerHTML = lines.slice(0,n).join("\n") + (n < lines.length ? '\n<span class="cursor"></span>' : ' <span class="cursor"></span>');
+    if(n >= lines.length) clearInterval(typing);
+  }, 140);
+}
+function pick(i){
+  cur = i; const s = stages[i];
+  tabs.querySelectorAll(".tab").forEach((b,j)=>{ b.setAttribute("aria-selected", j===i); const bar=b.querySelector(".bar i"); bar.style.animation="none"; void bar.offsetWidth; bar.style.animation=""; });
+  $("fname").textContent = s.file; $("sdesc").textContent = s.desc; typeCode(s.code);
+}
+function stopTabs(){ clearInterval(ttimer); ttimer = null; document.body.classList.add("paused"); }
+tabs.addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; stopTabs(); pick(+b.dataset.i); });
+tabs.addEventListener("keydown", e => {
+  if(!["ArrowDown","ArrowUp","ArrowRight","ArrowLeft"].includes(e.key)) return; e.preventDefault();
+  stopTabs(); const n = (cur + (e.key==="ArrowDown"||e.key==="ArrowRight" ? 1 : -1) + 4) % 4; pick(n); $("tb"+n).focus();
+});
+pick(0);
+if(!reduce) ttimer = setInterval(() => pick((cur+1)%4), 6000); else document.body.classList.add("paused");
+
+/* ---------- SQL & Excel ---------- */
+const sqlEx = [
+  ["Window functions",`<span class="c">-- Running total and monthly rank per region</span>
+<span class="k">SELECT</span> region, order_month, revenue,
+       <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">PARTITION BY</span> region
+           <span class="k">ORDER BY</span> order_month) <span class="k">AS</span> running_rev,
+       <span class="f">RANK</span>() <span class="k">OVER</span> (<span class="k">PARTITION BY</span> order_month
+           <span class="k">ORDER BY</span> revenue <span class="k">DESC</span>) <span class="k">AS</span> month_rank
+<span class="k">FROM</span>   gold.monthly_sales;`],
+  ["Query tuning",`<span class="c">-- Sargable date filter, covered by an index</span>
+<span class="k">CREATE NONCLUSTERED INDEX</span> ix_orders_date
+    <span class="k">ON</span> dbo.orders (order_date) <span class="k">INCLUDE</span> (customer_id, amount);
+
+<span class="k">SELECT</span>   customer_id, <span class="f">SUM</span>(amount) <span class="k">AS</span> total
+<span class="k">FROM</span>     dbo.orders
+<span class="k">WHERE</span>    order_date &gt;= <span class="s">'2026-01-01'</span> <span class="k">AND</span> order_date &lt; <span class="s">'2026-02-01'</span>
+<span class="k">GROUP BY</span> customer_id;`],
+  ["Stored procedure",`<span class="k">CREATE OR ALTER PROCEDURE</span> rpt.usp_refresh_sales @from <span class="k">DATE</span>
+<span class="k">AS</span>
+<span class="k">BEGIN</span>
+    <span class="k">SET NOCOUNT ON</span>;
+    <span class="k">DELETE FROM</span> rpt.sales_daily <span class="k">WHERE</span> sales_date &gt;= @from;
+    <span class="k">INSERT INTO</span> rpt.sales_daily (sales_date, region, revenue)
+    <span class="k">SELECT</span>   <span class="f">CAST</span>(order_date <span class="k">AS DATE</span>), region, <span class="f">SUM</span>(amount)
+    <span class="k">FROM</span>     dbo.orders
+    <span class="k">WHERE</span>    order_date &gt;= @from
+    <span class="k">GROUP BY</span> <span class="f">CAST</span>(order_date <span class="k">AS DATE</span>), region;
+<span class="k">END</span>;`]
+];
+const xlEx = [
+  ["Dynamic arrays",`<span class="c">' Top products for the region chosen in B1, sorted</span>
+=<span class="f">LET</span>(
+    rows,   <span class="f">FILTER</span>(Sales, Sales[Region] = $B$1),
+    prods,  <span class="f">UNIQUE</span>(<span class="f">INDEX</span>(rows, , 2)),
+    totals, <span class="f">SUMIFS</span>(Sales[Revenue], Sales[Product], prods,
+                    Sales[Region], $B$1),
+    <span class="f">SORTBY</span>(<span class="f">HSTACK</span>(prods, totals), totals, -1)
+)`],
+  ["Power Query",`<span class="c">// Combine every monthly CSV in a folder</span>
+<span class="k">let</span>
+    Source = <span class="f">Folder.Files</span>(<span class="s">"C:\\Reports\\Monthly"</span>),
+    Csv    = <span class="f">Table.SelectRows</span>(Source, <span class="k">each</span> [Extension] = <span class="s">".csv"</span>),
+    Data   = <span class="f">Table.Combine</span>(<span class="f">List.Transform</span>(Csv[Content],
+                 <span class="k">each</span> <span class="f">Table.PromoteHeaders</span>(<span class="f">Csv.Document</span>(_)))),
+    Typed  = <span class="f">Table.TransformColumnTypes</span>(Data, {{<span class="s">"Amount"</span>, <span class="k">type</span> number}})
+<span class="k">in</span>
+    Typed`],
+  ["VBA macro",`<span class="c">' One PDF per region, in one click</span>
+<span class="k">Sub</span> <span class="f">ExportByRegion</span>()
+    <span class="k">Dim</span> r <span class="k">As</span> Range
+    <span class="k">For Each</span> r <span class="k">In</span> Sheets(<span class="s">"Lists"</span>).Range(<span class="s">"Regions"</span>)
+        Sheets(<span class="s">"Report"</span>).Range(<span class="s">"B1"</span>).Value = r.Value
+        Application.<span class="f">Calculate</span>
+        Sheets(<span class="s">"Report"</span>).<span class="f">ExportAsFixedFormat</span> xlTypePDF, _
+            ThisWorkbook.Path &amp; <span class="s">"\\"</span> &amp; r.Value &amp; <span class="s">".pdf"</span>
+    <span class="k">Next</span> r
+<span class="k">End Sub</span>`]
+];
+function miniTabs(boxId, codeId, list){
+  const box = $(boxId);
+  box.innerHTML = list.map((x,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}">${esc(x[0])}</button>`).join("");
+  const show = i => { box.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed", j===i)); $(codeId).innerHTML = list[i][1]; };
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if(b) show(+b.dataset.i); });
+  show(0);
+}
+miniTabs("sqlTabs","sqlCode",sqlEx); miniTabs("xlTabs","xlCode",xlEx);
+
+/* ---------- statistics lab (computed live) ---------- */
+let seedV = 7; const rnd = () => (seedV = (seedV*16807) % 2147483647) / 2147483647;
+const gauss = () => { let u=0,v=0; while(!u)u=rnd(); while(!v)v=rnd(); return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v); };
+const spend = Array.from({length:40}, () => 5 + rnd()*45);
+const sales = spend.map(x => 40 + 3.1*x + gauss()*18);
+const orders = Array.from({length:600}, () => Math.max(5, 120 + gauss()*32 + (rnd()<.15 ? rnd()*120 : 0)));
+const months = Array.from({length:30}, (_,i) => 200 + i*4.2 + 26*Math.sin(i/12*6.2832) + gauss()*9);
+const mean = a => a.reduce((s,x)=>s+x,0)/a.length;
+const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1)); };
+function ols(x,y){ const mx=mean(x), my=mean(y); let sxy=0,sxx=0,syy=0; x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my); sxx+=(v-mx)**2; syy+=(y[i]-my)**2;}); const b=sxy/sxx; return {b, a:my-b*mx, r2:(sxy*sxy)/(sxx*syy), r:sxy/Math.sqrt(sxx*syy)}; }
+const fmt = (v,d=1) => v.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
+const views = ["Regression","Distribution","Forecast"];
+let view = 0;
+const lt = $("labTabs");
+lt.innerHTML = views.map((v,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}">${v}</button>`).join("");
+lt.addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; view = +b.dataset.i; lt.querySelectorAll("button").forEach((x,j)=>x.setAttribute("aria-pressed", j===view)); drawLab(); });
+const svg = $("chart"), tip = $("tip");
+function drawLab(){
+  const Wd = svg.clientWidth, Ht = svg.clientHeight; if(!Wd) return;
+  const narrow = Wd < 420, m = {l: narrow?34:46, r:12, t:12, b:30};
+  const iw = Wd-m.l-m.r, ih = Ht-m.t-m.b;
+  const G = "#234a26", S = "#737871", L = "#d8d0c6", C = "#eaf5d9";
+  let out = "", rd = [];
+  const axis = (xs, ys, xl, yl) => {
+    let a = "";
+    ys.forEach(v=>{ a += `<line x1="${m.l}" x2="${Wd-m.r}" y1="${v.p}" y2="${v.p}" stroke="${L}"/><text x="${m.l-6}" y="${v.p+4}" text-anchor="end" font-size="11" fill="${S}">${v.t}</text>`; });
+    xs.forEach(v=>{ a += `<text x="${v.p}" y="${Ht-10}" text-anchor="middle" font-size="11" fill="${S}">${v.t}</text>`; });
+    return a;
+  };
+  if(view===0){
+    $("labTitle").textContent = "Regression: marketing spend vs sales";
+    const f = ols(spend, sales), X = v => m.l + (v/55)*iw, Y = v => m.t + ih - ((v-0)/260)*ih;
+    out += axis([0,10,20,30,40,50].map(v=>({p:X(v),t:v+"k"})), [0,65,130,195,260].map(v=>({p:Y(v),t:v+"k"})));
+    const res = sd(sales.map((y,i)=>y-(f.a+f.b*spend[i])));
+    out += `<path d="M${X(0)},${Y(f.a+1.96*res)} L${X(55)},${Y(f.a+f.b*55+1.96*res)} L${X(55)},${Y(f.a+f.b*55-1.96*res)} L${X(0)},${Y(f.a-1.96*res)}Z" fill="${C}"/>`;
+    out += `<line x1="${X(0)}" y1="${Y(f.a)}" x2="${X(55)}" y2="${Y(f.a+f.b*55)}" stroke="${G}" stroke-width="2"/>`;
+    spend.forEach((x,i)=>{ out += `<circle class="pt" cx="${X(x)}" cy="${Y(sales[i])}" r="4.5" fill="${G}" fill-opacity=".75" data-t="Spend ${fmt(x)}k · Sales ${fmt(sales[i])}k"/>`; });
+    rd = [["Slope", fmt(f.b,2), "sales per 1 of spend"],["R²", fmt(f.r2,2), "variance explained"],["Correlation r", fmt(f.r,2), "strength of relationship"]];
+  } else if(view===1){
+    $("labTitle").textContent = "Distribution: order values";
+    const mu = mean(orders), s = sd(orders), bins = 24, lo = 0, hi = 300, bw = (hi-lo)/bins;
+    const counts = Array(bins).fill(0); orders.forEach(v=>{ const k = Math.min(bins-1, Math.floor((v-lo)/bw)); counts[k]++; });
+    const maxc = Math.max(...counts), X = v => m.l + ((v-lo)/(hi-lo))*iw, Y = c => m.t + ih - (c/(maxc*1.1))*ih;
+    out += axis([0,50,100,150,200,250,300].filter((_,i)=>!narrow||i%2===0).map(v=>({p:X(v),t:"$"+v})), [0,Math.round(maxc/2),maxc].map(v=>({p:Y(v),t:v})));
+    out += `<rect x="${X(mu-s)}" y="${m.t}" width="${X(mu+s)-X(mu-s)}" height="${ih}" fill="${C}"/>`;
+    counts.forEach((c,i)=>{ out += `<rect class="pt" x="${X(lo+i*bw)+1}" y="${Y(c)}" width="${Math.max(1,X(bw)-X(0)-2)}" height="${m.t+ih-Y(c)}" fill="${G}" fill-opacity=".8" data-t="$${lo+i*bw}–$${lo+(i+1)*bw}: ${c} orders"/>`; });
+    out += `<line x1="${X(mu)}" x2="${X(mu)}" y1="${m.t}" y2="${m.t+ih}" stroke="#18291a" stroke-width="2" stroke-dasharray="5 4"/>`;
+    const sorted = [...orders].sort((a,b)=>a-b), med = sorted[Math.floor(sorted.length/2)];
+    rd = [["Mean", "$"+fmt(mu), "average order"],["Std. deviation", "$"+fmt(s), "shaded band = ±1σ"],["Median", "$"+fmt(med), "below the mean: right skew"]];
+  } else {
+    $("labTitle").textContent = "Forecast: monthly revenue";
+    const n = months.length, H6 = 6, t = months.map((_,i)=>i);
+    const seas = i => 26*Math.sin(i/12*6.2832);
+    const f = ols(t, months.map((v,i)=>v - seas(i)));
+    const resid = sd(months.map((v,i)=>v - (f.a + f.b*i + seas(i))));
+    const fc = Array.from({length:H6}, (_,k)=>{ const i = n+k; return f.a + f.b*i + seas(i); });
+    const X = i => m.l + (i/(n+H6-1))*iw, Y = v => m.t + ih - ((v-120)/(380-120))*ih;
+    out += axis([0,6,12,18,24,30,35].filter((_,i)=>!narrow||i%2===0).map(i=>({p:X(i),t:"M"+(i+1)})), [150,250,350].map(v=>({p:Y(v),t:v+"k"})));
+    let band = ""; fc.forEach((v,k)=>{ const w = 1.96*resid*Math.sqrt(1+k/3); band += `${k?"L":"M"}${X(n+k)},${Y(v+w)} `; });
+    for(let k=H6-1;k>=0;k--){ const w = 1.96*resid*Math.sqrt(1+k/3); band += `L${X(n+k)},${Y(fc[k]-w)} `; }
+    out += `<path d="${band}Z" fill="${C}"/>`;
+    out += `<path d="${months.map((v,i)=>(i?"L":"M")+X(i)+","+Y(v)).join(" ")}" fill="none" stroke="${G}" stroke-width="2"/>`;
+    out += `<path d="M${X(n-1)},${Y(months[n-1])} ${fc.map((v,k)=>"L"+X(n+k)+","+Y(v)).join(" ")}" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="6 5"/>`;
+    months.forEach((v,i)=>{ out += `<circle class="pt" cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${G}" data-t="Month ${i+1}: ${fmt(v)}k"/>`; });
+    fc.forEach((v,k)=>{ out += `<circle class="pt" cx="${X(n+k)}" cy="${Y(v)}" r="3.5" fill="#f1ece6" stroke="${G}" data-t="Forecast M${n+k+1}: ${fmt(v)}k"/>`; });
+    rd = [["Trend", "+"+fmt(f.b,1)+"k", "per month, after seasonality"],["Next month", fmt(fc[0],0)+"k", "point forecast"],["95% range", "±"+fmt(1.96*resid,0)+"k", "shaded band, widening ahead"]];
+  }
+  svg.innerHTML = out;
+  $("readout").innerHTML = rd.map(r=>`<div><b>${esc(r[1])}</b><span>${esc(r[0])} · ${esc(r[2])}</span></div>`).join("");
+}
+svg.addEventListener("pointermove", e => {
+  const t = e.target.closest(".pt");
+  if(!t){ tip.style.opacity = 0; return; }
+  const r = $("fig").getBoundingClientRect(); tip.textContent = t.dataset.t;
+  tip.style.left = (e.clientX - r.left) + "px"; tip.style.top = (e.clientY - r.top) + "px"; tip.style.opacity = 1;
+});
+svg.addEventListener("pointerleave", () => tip.style.opacity = 0);
+const labRO = new ResizeObserver(drawLab); labRO.observe(svg);
+
+/* ---------- industries ---------- */
+const ic = {
+  retail:'<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/>',
+  media:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 8h10M7 12h10M7 16h6"/>',
+  bpo:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="6" rx="1"/><rect x="17" y="14" width="5" height="6" rx="1"/>',
+  audit:'<path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M9 13l2 2 4-4"/>'
+};
+const inds = [
+  ["retail","Retail &amp; building products","Sell-through, pricing and category reporting for a US manufacturer selling through major retailers: central models, tuned SQL, retailer-level security."],
+  ["media","News &amp; digital media","Audience, content and revenue reporting for a digital news and research publisher, with recurring reports automated."],
+  ["bpo","BPO &amp; customer operations","Operational reporting for a global tech client inside a top-tier BPO: productivity, quality and SLA tracking. Three-time Best Performer."],
+  ["audit","Consumer health &amp; audit","End-to-end audit analytics for a global consumer-health company, from raw data through apps to Power BI. Featured by Gartner."]
+];
+$("inds").innerHTML = inds.map(d=>`<article class="indc rv"><svg viewBox="0 0 24 24">${ic[d[0]]}</svg><h3>${d[1]}</h3><p>${esc(d[2]).replace(/&amp;amp;/g,"&amp;")}</p></article>`).join("");
+
+/* ---------- case studies ---------- */
+function cover(k){
+  const s = 'stroke="#eaf5d9" fill="none" stroke-width="1"';
+  let g = "";
+  if(k===0){ for(let i=0;i<6;i++) g += `<path ${s} opacity="${.25+i*.12}" d="M60 ${200-i*22} L300 ${130-i*22} L540 ${200-i*22} L300 ${270-i*22} Z"/>`; }
+  if(k===1){ const pts=[[300,200],[150,110],[450,110],[150,290],[450,290],[300,60],[300,340]]; pts.slice(1).forEach(p=>g+=`<line ${s} opacity=".5" x1="300" y1="200" x2="${p[0]}" y2="${p[1]}"/>`); pts.forEach((p,i)=>g+=`<circle ${s} cx="${p[0]}" cy="${p[1]}" r="${i?18:34}"/>`); }
+  if(k===2){ const h=[60,95,80,130,110,165,150,205]; h.forEach((v,i)=>g+=`<rect ${s} x="${110+i*48}" y="${320-v}" width="30" height="${v}" opacity="${.35+i*.08}"/>`); g+=`<path ${s} d="M95 330H520"/>`; }
+  if(k===3){ g+=`<path ${s} d="M40 200H190L220 140L250 260L280 110L310 230L340 200H560"/><circle ${s} cx="280" cy="110" r="10"/>`; for(let i=1;i<4;i++) g+=`<circle ${s} opacity="${.4-i*.1}" cx="280" cy="110" r="${10+i*26}"/>`; }
+  if(k===4){ for(let i=0;i<5;i++) g+=`<rect ${s} opacity="${.3+i*.14}" x="${140+i*28}" y="${70+i*28}" width="${320-i*56}" height="${260-i*56}"/>`; g+=`<path ${s} d="M140 330L460 70"/>`; }
+  return `<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="400" fill="#234a26"/><circle cx="480" cy="80" r="160" fill="#2f5d33" opacity=".55"/>${g}</svg>`;
+}
+const cases = [
+  {cat:"Audit",art:0,title:"From scattered audit feeds to one governed Lakehouse",who:"Global consumer-health company · Fabric · Databricks · Power BI",
+   c:"Audit data arrived from many feeds, with no single source of truth for the teams relying on it.",
+   d:"Built an end-to-end automation from zero: raw data organised through apps, governed in a Lakehouse on Fabric and Databricks, delivered in Power BI.",
+   r:"A game-changer for the audit team: internal award, and the work was published by Gartner."},
+  {cat:"Retail",art:4,title:"One central model, split into fast reporting layers",who:"US building-products manufacturer, retail channel · SQL Server · Fabric · AAS",
+   c:"Slow reports sat on heavy SQL views and triggers, and large models tried to serve every use case at once.",
+   d:"Tuned SQL queries, views and triggers; built a central semantic model and split it into focused reporting layers; optimised every visual.",
+   r:"Visuals working to a 1 to 1.5 second load target, on models released through Azure DevOps."},
+  {cat:"Retail",art:1,title:"One sell-through model for every retailer",who:"Multi-retailer reporting · Fabric semantic model · RLS",
+   c:"Sell-through data from several retail partners arrived at different grains and formats.",
+   d:"Designed a common, normalised data model and a Fabric semantic model with row-level security per business unit.",
+   r:"One model for all retailers, each business unit seeing only its own data."},
+  {cat:"BPO",art:2,title:"Award-winning operational reporting for a global tech client",who:"Top-tier global BPO · Power BI · Excel · SQL",
+   c:"Leadership needed reliable daily and weekly views of productivity, quality and SLA performance.",
+   d:"Built and automated the operational reports and KPI tracking the account ran on.",
+   r:"Named Best Performer three times: quarterly, half-yearly and yearly."},
+  {cat:"Engineering",art:3,title:"Monitored pipelines that flag problems first",who:"Enterprise Databricks estate · Medallion architecture",
+   c:"Failed overnight jobs were found only when a report looked wrong the next morning.",
+   d:"Built monitoring across bronze, silver and gold jobs so failures surface before users see stale data.",
+   r:"Earlier detection of failed loads and fewer surprises in morning reporting."}
+];
+$("cases").innerHTML = cases.map((c,i)=>`<article class="case rv" data-cat="${esc(c.cat)}">
+  <div class="cover">${cover(c.art)}<span class="tag">${esc(c.cat)}</span></div>
+  <h3>${esc(c.title)}</h3><div class="who">${esc(c.who)}</div>
+  <details${i===0?" open":""}><summary>Read the case</summary><dl>
+    <div><dt>The challenge</dt><dd>${esc(c.c)}</dd></div>
+    <div><dt>What I did</dt><dd>${esc(c.d)}</dd></div>
+    <div><dt>The result</dt><dd class="res">${esc(c.r)}</dd></div>
+  </dl></details></article>`).join("");
+const cats = ["All", ...new Set(cases.map(c=>c.cat))];
+$("filters").innerHTML = cats.map((c,i)=>`<button class="chip" type="button" aria-pressed="${i===0}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  $("filters").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  document.querySelectorAll(".case").forEach(a => a.hidden = !(b.dataset.c==="All" || a.dataset.cat===b.dataset.c));
+});
+
+/* ---------- recognition ---------- */
+const awards = [
+  ["Published by Gartner","Audit automation for a global consumer-health company, featured as an example of what the approach makes possible."],
+  ["Automation award","Same programme: recognised internally for the end-to-end build from raw data to Power BI."],
+  ["Best Performer · Quarterly","Global BPO, tech-client account, for report building and delivery."],
+  ["Best Performer · Half-yearly & Yearly","Same account, recognised again at both the half-year and full-year reviews."]
+];
+$("awards").innerHTML = awards.map((a,i)=>`<li><b>0${i+1}</b><strong>${esc(a[0])}</strong><span>${esc(a[1])}</span></li>`).join("");
+
+/* ---------- expertise ---------- */
+const certs = [["PL-300","Power BI Data Analyst Associate"],["DP-600","Fabric Analytics Engineer Associate"],["DP-700","Fabric Data Engineer Associate"],["DP-800","SQL AI Developer Associate"],["AZ-900","Azure Fundamentals"]];
+$("certs").innerHTML = certs.map(c=>`<div class="cert"><b>${esc(c[0])}</b><span>Microsoft Certified: ${esc(c[1])}</span></div>`).join("");
+const tools = [
+  ["Data platform",["Microsoft Fabric","Azure Databricks","Delta Lake","SQL Server","Azure Analysis Services","Lakehouse & Warehouse"]],
+  ["Modelling",["Normalisation (1NF–BCNF)","Star & snowflake schemas","Medallion layers","Semantic models","AI-ready metadata"]],
+  ["BI & performance",["Power BI","DAX","Power Query (M)","DAX Studio","Tabular Editor","VertiPaq Analyzer","Execution plans"]],
+  ["SQL & engineering",["T-SQL","Spark SQL","Stored procedures","Window functions","PySpark","Python","Azure DevOps","Git"]],
+  ["Excel & automation",["Power Query","VBA","Office Scripts","Power Pivot","Dynamic arrays","Power Automate","MS Access"]],
+  ["Statistics",["Hypothesis testing","Regression","Time-series forecasting","A/B testing","pandas","SciPy","statsmodels"]]
+];
+const tt = $("ttabs");
+tt.innerHTML = tools.map((t,i)=>`<button class="chip" role="tab" type="button" aria-selected="${i===0}" aria-pressed="${i===0}" data-i="${i}">${esc(t[0])}</button>`).join("");
+function showTools(i){
+  tt.querySelectorAll(".chip").forEach((b,j)=>{b.setAttribute("aria-pressed", j===i); b.setAttribute("aria-selected", j===i);});
+  $("tpanel").innerHTML = tools[i][1].map((x,k)=>`<span class="tool" style="animation-delay:${k*45}ms">${esc(x)}</span>`).join("");
+}
+tt.addEventListener("click", e => { const b = e.target.closest(".chip"); if(b) showTools(+b.dataset.i); });
+showTools(0);
+
+/* ---------- process ---------- */
+const steps = [["Discovery call","20 minutes, free: the problem, your stack and access."],["Written scope","Deliverables, timeline, and a fixed price or hourly cap."],["Build & measure","Work in your dev environment, measured before and after every change."],["Handover","Deployed, documented, with a walkthrough recording for your team."]];
+$("steps").innerHTML = steps.map((s,i)=>`<div class="step"><b>0${i+1}</b><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("");
+
+/* ---------- contact ---------- */
+$("mail").href = "mailto:" + EMAIL; $("addr").href = "mailto:" + EMAIL; $("addr").textContent = EMAIL;
+$("li").href = LINKEDIN; $("gh").href = GITHUB;
+if(UPWORK){ $("up").href = UPWORK; $("up").hidden = false; }
+$("yr").textContent = new Date().getFullYear();
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(EMAIL); $("copied").textContent = "Copied to clipboard"; }
+  catch(e){ $("copied").textContent = "Select the address above to copy it"; }
+});
+
+/* ---------- reveal + counters ---------- */
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if(!en.isIntersecting) return; en.target.classList.add("in"); io.unobserve(en.target);
+  const b = en.target.querySelector("[data-count]");
+  if(b && !reduce){ const end = +b.dataset.count, suf = b.dataset.suffix||""; let v = 0;
+    const t = setInterval(() => { v++; b.textContent = v + suf; if(v>=end) clearInterval(t); }, 110); }
+}), {threshold:.15, rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
